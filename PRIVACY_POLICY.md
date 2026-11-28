@@ -100,6 +100,6 @@ If we update this privacy policy, we will update the "Last updated" date at the 
 
 If you have questions about this privacy policy or how your data is handled, please contact us:
 
-**Email**: jonathon@brucehome.com
+**Email**: support@captivedreamsconsulting.com
 
 **Developer**: CaptiveDreams Consulting LLC
