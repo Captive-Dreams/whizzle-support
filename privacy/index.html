@@ -19,35 +19,26 @@ code{font-family:var(--mono);font-size:.9em}strong{color:var(--night)}.back{disp
 <li><strong>Profile information</strong>: Names, avatar choices, and optional photos for each family member&#x27;s profile.</li>
 <li><strong>Math scores</strong>: Records of practice sessions, including which operations were attempted, how many were correct, the difficulty level, and when the session took place.</li>
 <li><strong>Progress tracking</strong>: Summary stats showing how each child is doing in each math area over time.</li>
-<li><strong>Family setup</strong>: The family name and the list of people who have joined the family. Family membership is by personal invitation from the family organizer (ADR-003 §Decision).</li>
+<li><strong>Family setup</strong>: The family name and the list of people who have joined the family. Family membership is by personal invitation from the family organizer.</li>
 <li><strong>Parent PIN</strong>: An encrypted numeric PIN that parents set to access settings and protect the parent gate. The PIN itself is never readable, only a scrambled hash is stored — and that hash never leaves the device that set it (see <a href="#how-data-is-stored">How Data Is Stored</a>).</li>
 <li><strong>App preferences</strong>: Settings like whether onboarding has been completed and which profile is currently active.</li>
 </ul>
-<h2>What We Do NOT Collect</h2>
-<ul>
-<li>We never ask for a child&#x27;s real name, email address, or any personal identifiers beyond a display name you choose.</li>
-<li>We do not track location.</li>
-<li>We do not access contacts, photos (unless you choose to add one to a profile), or any other data on your device.</li>
-<li>We do not show ads.</li>
-<li>We do not use analytics or tracking services of any kind.</li>
-<li>We do not collect browsing history, search history, or usage data.</li>
-</ul>
 <h2>How Data Is Stored</h2>
 <p>All data is written to your device first, using Apple&#x27;s built-in SwiftData storage. It never leaves your device unless you turn on iCloud sync.</p>
-<p>If you turn on iCloud sync, your family&#x27;s record, profiles, scores, and progress are synced using Apple&#x27;s CloudKit service. For a family that spans more than one Apple ID, that data lives in the <strong>family organizer&#x27;s iCloud container</strong> — the organizer is the person whose device created the family (ADR-003 §Decision). It is visible only to the family participants the organizer invited and who accepted, and to no one else, including us.</p>
+<p>If you turn on iCloud sync, your family&#x27;s record, profiles, scores, and progress are synced using Apple&#x27;s CloudKit service. For a family that spans more than one Apple ID, that data lives in the <strong>family organizer&#x27;s iCloud container</strong> — the organizer is the person whose device created the family. It is visible only to the family participants the organizer invited and who accepted, and to no one else, including us.</p>
 <p>Two things deliberately do not travel that way:</p>
 <ul>
 <li><strong>Per-device settings</strong> (app preferences such as whether onboarding is complete, and which profile is active) stay on the device that set them.</li>
-<li><strong>Parent PIN material</strong> — the scrambled PIN hash (<code>pinHash</code>) and the stored PIN length (<code>pinLength</code>) — never leaves the device that set it. It is excluded from shared sync, so no other family participant&#x27;s device ever receives it (ADR-003 §Implementation → Entity split).</li>
+<li><strong>Parent PIN material</strong> — the scrambled PIN hash (<code>pinHash</code>) and the stored PIN length (<code>pinLength</code>) — never leaves the device that set it. It is excluded from shared sync, so no other family participant&#x27;s device ever receives it.</li>
 </ul>
-<p>Shared family data is stored in the organizer&#x27;s iCloud account, so it counts against the <strong>organizer&#x27;s</strong> iCloud storage, alongside the organizer&#x27;s other iCloud data (ADR-003 §Implementation → Quota &amp; ops).</p>
+<p>Shared family data is stored in the organizer&#x27;s iCloud account, so it counts against the <strong>organizer&#x27;s</strong> iCloud storage, alongside the organizer&#x27;s other iCloud data.</p>
 <h3>Sharing a Family Across Apple IDs</h3>
-<p>A family can share scores across devices signed into <strong>different Apple IDs</strong>, not only the same one (ADR-003 §Decision).</p>
+<p>A family can share scores across devices signed into <strong>different Apple IDs</strong>, not only the same one.</p>
 <ul>
-<li><strong>Invitations are per person.</strong> The organizer invites each participant individually — by email address, phone number, or share link — and each person accepts with their own Apple ID (ADR-003 §Decision).</li>
-<li><strong>Apple&#x27;s iCloud Family Sharing group is not required.</strong> Whizzle&#x27;s family membership is separate from Apple&#x27;s Family Sharing group: inviting someone works the same way whether or not you are in the same Apple Family (ADR-003 §Decision).</li>
-<li><strong>Every participant needs an Apple ID.</strong> A device must be signed into iCloud with an Apple ID to accept an invitation and receive family data. <strong>A child with no Apple ID cannot take part in a shared family.</strong> Creating an Apple ID for a child — Apple&#x27;s managed child-account setup, run by the parent — happens in iOS Settings through Apple, not inside Whizzle (ADR-003 §Decision).</li>
-<li><strong>Removing someone ends their access.</strong> The organizer removes a participant from the family; that cuts the participant off from the shared data at the iCloud level, and the app&#x27;s parent gate remains as a second layer of protection (ADR-003 §Implementation → Permissions).</li>
+<li><strong>Invitations are per person.</strong> The organizer invites each participant individually — by email address, phone number, or share link — and each person accepts with their own Apple ID.</li>
+<li><strong>Apple&#x27;s iCloud Family Sharing group is not required.</strong> Whizzle&#x27;s family membership is separate from Apple&#x27;s Family Sharing group: inviting someone works the same way whether or not you are in the same Apple Family.</li>
+<li><strong>Every participant needs an Apple ID.</strong> A device must be signed into iCloud with an Apple ID to accept an invitation and receive family data. <strong>A child with no Apple ID cannot take part in a shared family.</strong> Creating an Apple ID for a child — Apple&#x27;s managed child-account setup, run by the parent — happens in iOS Settings through Apple, not inside Whizzle.</li>
+<li><strong>Removing someone ends their access.</strong> The organizer removes a participant from the family; that cuts the participant off from the shared data at the iCloud level, and the app&#x27;s parent gate remains as a second layer of protection.</li>
 </ul>
 <h2>Why We Collect This Data</h2>
 <p>Every piece of data we store serves a purpose:</p>
@@ -61,14 +52,14 @@ code{font-family:var(--mono);font-size:.9em}strong{color:var(--night)}.back{disp
 <ul>
 <li><strong>No personal information collected</strong>: Children create profiles with a display name and emoji avatar of their choosing. No real name, email, or identifying information is required or collected.</li>
 <li><strong>Parental controls</strong>: A Parent Gate (secured by PIN) protects all settings, family management, and profile changes. Children cannot access these areas without the parent PIN.</li>
-<li><strong>Data stays in your family&#x27;s own iCloud</strong>: Data is written to the device first. When iCloud sync is on, it is stored in iCloud — in the family organizer&#x27;s container for a family that spans Apple IDs — and is visible only to the participants the organizer invited and who accepted (ADR-003 §Decision, §Implementation → Quota &amp; ops). No data is sent to our servers, because we do not have any servers.</li>
-<li><strong>Apple ID required for shared families</strong>: Taking part in a family that spans Apple IDs requires an Apple ID signed into iCloud on the child&#x27;s device. A parent sets up a managed child Apple ID through Apple; Whizzle does not create accounts and never receives Apple ID credentials (ADR-003 §Decision).</li>
+<li><strong>Data stays in your family&#x27;s own iCloud</strong>: Data is written to the device first. When iCloud sync is on, it is stored in iCloud — in the family organizer&#x27;s container for a family that spans Apple IDs — and is visible only to the participants the organizer invited and who accepted. No data is sent to our servers, because we do not have any servers.</li>
+<li><strong>Apple ID required for shared families</strong>: Taking part in a family that spans Apple IDs requires an Apple ID signed into iCloud on the child&#x27;s device. A parent sets up a managed child Apple ID through Apple; Whizzle does not create accounts and never receives Apple ID credentials.</li>
 <li><strong>No advertising or tracking</strong>: There are no ads and no analytics in Whizzle.</li>
 </ul>
 <p>If you have questions about our COPPA practices, please contact us at the email below.</p>
 <h2>Third Parties</h2>
 <p>We do not share data with any company. Period.</p>
-<p>The only people who can see a family&#x27;s data are the family participants the organizer invited and who accepted the invitation (ADR-003 §Decision) — the same household members who would see the scores on a shared device. Apple stores that data as part of iCloud.</p>
+<p>The only people who can see a family&#x27;s data are the family participants the organizer invited and who accepted the invitation — the same household members who would see the scores on a shared device. Apple stores that data as part of iCloud.</p>
 <ul>
 <li>No advertising networks</li>
 <li>No analytics providers</li>
@@ -83,8 +74,8 @@ code{font-family:var(--mono);font-size:.9em}strong{color:var(--night)}.back{disp
 <ul>
 <li><strong>Delete a profile</strong>: Remove any child&#x27;s profile (and all their scores) from the Family Management screen. This deletes the data from your device.</li>
 <li><strong>Delete the family</strong>: Remove the entire family, including all profiles and scores, from the Family Management screen.</li>
-<li><strong>Remove a participant</strong>: The family organizer removes a participant, which cuts that person off from the shared family data (ADR-003 §Implementation → Permissions). Data already on the removed device stays there until that person deletes the app or the profile.</li>
-<li><strong>Delete the app</strong>: Uninstalling Whizzle from your device removes all locally stored data. If iCloud sync was enabled, the data in your iCloud account can be deleted through your device&#x27;s iCloud settings. For a shared family, the shared copy lives in the organizer&#x27;s iCloud account (ADR-003 §Implementation → Quota &amp; ops), so it is managed through the organizer&#x27;s account rather than a participant&#x27;s.</li>
+<li><strong>Remove a participant</strong>: The family organizer removes a participant, which cuts that person off from the shared family data. Data already on the removed device stays there until that person deletes the app or the profile.</li>
+<li><strong>Delete the app</strong>: Uninstalling Whizzle from your device removes all locally stored data. If iCloud sync was enabled, the data in your iCloud account can be deleted through your device&#x27;s iCloud settings. For a shared family, the shared copy lives in the organizer&#x27;s iCloud account, so it is managed through the organizer&#x27;s account rather than a participant&#x27;s.</li>
 </ul>
 <h2>Changes to This Policy</h2>
 <p>If we update this privacy policy, we will update the &quot;Last updated&quot; date at the top. Significant changes will be noted in the app&#x27;s update description on the App Store.</p>
