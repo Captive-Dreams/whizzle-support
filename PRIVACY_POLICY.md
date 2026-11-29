@@ -91,6 +91,8 @@ If we update this privacy policy, we will update the "Last updated" date at the 
 
 If you have questions about this privacy policy or how your data is handled, please contact us:
 
+Emailing us is voluntary. If you do, we receive your email address and the information you choose to send. The app does not automatically send diagnostics, crash reports, or usage data to us.
+
 **Email**: support@captivedreamsconsulting.com
 
 **Developer**: CaptiveDreams Consulting LLC
